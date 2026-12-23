@@ -1,0 +1,336 @@
+{
+  "competition": "google-verifiable-quantum-circuit-compilation",
+  "license": "Apache-2.0",
+  "submission_not_uploaded": true,
+  "timeline_utc": {
+    "entry_team_merge": "2027-01-13T23:59:00Z",
+    "final_and_longest_leader": "2027-01-20T23:59:00Z",
+    "final_kst": "2027-01-21T08:59:00+09:00"
+  },
+  "invsqrt": {
+    "domain_checked": 3133452,
+    "verifier_batch_size": 256,
+    "circuit_validation": {
+      "file": "03_opt_v2_frontier_progressive.kmb",
+      "size_bytes": 243610,
+      "sha256": "25589993dd40ce5017e17e23217d85aa265eaedcaab923834e8e6e5ef76f20dc",
+      "num_qubits": 156,
+      "num_bits": 257,
+      "num_instructions": 28840,
+      "reaction_depth": 1145,
+      "ops_used": [
+        "BIT_INVERT",
+        "BIT_STORE0",
+        "CCX",
+        "CSWAP",
+        "CX",
+        "CZ",
+        "HMR",
+        "INFO_TAG",
+        "NEG",
+        "POP_CONDITION",
+        "PUSH_CONDITION",
+        "R",
+        "SWAP",
+        "X",
+        "Z",
+        "Z_POW"
+      ],
+      "disallowed_ops": [],
+      "max_qubit_id_ok": true,
+      "max_bit_id_ok": true,
+      "passed": true
+    },
+    "official_reference": {
+      "status": "PASS",
+      "Q": 260,
+      "toffoli": 7735.0,
+      "t": 1.0,
+      "rot": 37,
+      "t_per_rot": 27.28,
+      "Teq": 7987.59,
+      "reaction_depth": 4005,
+      "ops": 62160,
+      "worst_err_ratio": 0.476912,
+      "worst_x": 2588411,
+      "score": 2076774.23
+    },
+    "ours_v2": {
+      "artifact": "artifacts/circuits/03_opt_v2_frontier_progressive.kmb",
+      "status": "PASS",
+      "failures": 0,
+      "Q": 156,
+      "toffoli": 2159.0,
+      "t": 1.0,
+      "rot": 35,
+      "t_per_rot": 29.19,
+      "Teq": 2414.62,
+      "reaction_depth": 1145,
+      "ops": 28840,
+      "worst_err_ratio": 0.960848,
+      "worst_x": 2098047,
+      "score": 376681.34,
+      "compression_vs_official": 5.513345
+    },
+    "self_vs_official_diff_note": "Self-benchmark raw (336,843) omitted arbitrary Z_POW synthesis cost, and conservative Gridsynth (451,503) charged 84 T/rot. Official verify_submission_invsqrt.py uses mixed fallback synthesis (arXiv:2203.10064: 0.56*log2(1/eps) + 5.3 T/gate), charging 29.19 T/rot across 35 rotations (+255.37 Teq), yielding exact official score 376,681.34 (5.5133x).",
+    "v3_low_qubit_rd": {
+      "module": "src/invsqrt_v3.py",
+      "cuccaro_adder_tests_passed": "24/24",
+      "lowq_clz_peak_qubits": 34,
+      "lowq_clz_vs_v2_qubits": 42,
+      "variants_measured": [
+        {
+          "name": "v3a_split_barenco_a8_f28",
+          "Q": 78,
+          "Toff": 10087,
+          "rot": 90,
+          "est_score": 839003,
+          "ratio_vs_ref": 2.48
+        },
+        {
+          "name": "v3b_direct_barenco_a8_f28",
+          "Q": 93,
+          "Toff": 46787,
+          "rot": 35,
+          "est_score": 4374796,
+          "ratio_vs_ref": 0.47
+        },
+        {
+          "name": "v3a_split_kickmix_a7_f28",
+          "Q": 93,
+          "Toff": 5127,
+          "rot": 93,
+          "est_score": 540010,
+          "ratio_vs_ref": 3.85
+        },
+        {
+          "name": "v3a_adaptive_cuccaro_a8_f28_g2",
+          "Q": 78,
+          "Toff": 5300,
+          "rot": 90,
+          "est_score": 465617,
+          "ratio_vs_ref": 4.46
+        },
+        {
+          "name": "v3a_deg3_split_a6_f28",
+          "Q": 81,
+          "Toff": 4623,
+          "rot": 111,
+          "est_score": 440792,
+          "ratio_vs_ref": 4.71
+        },
+        {
+          "name": "horner_d2_direct_cuccaro_keepc2_a7_f28",
+          "Q": 114,
+          "Toff": 2979,
+          "rot": 35,
+          "est_score": 368762,
+          "ratio_vs_ref": 5.63
+        },
+        {
+          "name": "horner_d2_prog_cuccaro_keep1_a7_f28",
+          "Q": 134,
+          "Toff": 2528,
+          "rot": 35,
+          "est_score": 373022,
+          "ratio_vs_ref": 5.57
+        }
+      ],
+      "conclusion": "Splitting QROM/phase-kickback across 3 stages adds 2x-3x QROM cost and 90+ arbitrary rotations, losing to single shared QROM (279T) + single PK (258T, 35 rot). Closing the gap to public #1 (36Q, 59,181.65, 35.09x) requires a non-materialized phase-oracle architecture rather than 28-qubit register materialization."
+    }
+  },
+  "dfthcsos": {
+    "official_baseline": {
+      "status": "PASS",
+      "shots_per_address": 1,
+      "score": 3355599588.32,
+      "Q_total": 730,
+      "Q_persistent": 186,
+      "Q_temp": 544,
+      "T_total": 93237.0,
+      "angles_toffoli": 79480.0,
+      "angles_share_pct": 85.2,
+      "outer_toffoli": 846,
+      "inner_toffoli": 9461,
+      "givens_toffoli": 3450,
+      "lambda_eff": 49.301369,
+      "Lambda": 308.456,
+      "E_gap": 3.96548,
+      "error_1": 0.003185,
+      "error_2": 0.01864,
+      "R": 65,
+      "B": 60,
+      "C": 60,
+      "brot": 12,
+      "J": 8
+    },
+    "pruning_audit": {
+      "gram_svd_C50": {
+        "err2": 0.01864,
+        "Lambda": 344.3,
+        "est_score": 3491900000,
+        "ratio_vs_base": 0.961
+      },
+      "gram_svd_C30": {
+        "err2": 0.01963,
+        "Lambda": 343.0,
+        "est_score": 3363400000,
+        "ratio_vs_base": 0.998
+      },
+      "gram_svd_C25": {
+        "err2": 0.02298,
+        "passes_0.020": false
+      },
+      "prune_R60_no_refit": {
+        "err2": 0.09286,
+        "passes_0.020": false
+      },
+      "prune_R40_no_refit": {
+        "err2": 0.99733,
+        "passes_0.020": false
+      },
+      "truncate_brot11_no_refit": {
+        "err1": 0.07691,
+        "err2": 0.02972,
+        "passes_0.020": false
+      },
+      "bcd_1sweep_65_60_60": {
+        "err2_before": 0.01864,
+        "err2_after": 0.017382,
+        "duration_s": 29.94
+      },
+      "conclusion": "Pruning/SVD on the (65,60,60,12) baseline cannot reach 2x without full non-convex retraining of (U, w, W) from scratch around (20,20,15); no GPU/JAX/PyTorch stack is installed locally."
+    }
+  },
+  "dqi": {
+    "official_reference": {
+      "num_qubits": 1893,
+      "num_bits": 49154,
+      "num_instructions": 86051014,
+      "toffoli_like": 5725461,
+      "size_bytes": 886118180,
+      "R_eps_plus_0err": 1.19126,
+      "est_score_0err": 24441000000000.0
+    },
+    "public_frontier_1": {
+      "Q": 900,
+      "score": 304630000000.0,
+      "ratio_vs_ref": 80.23
+    }
+  },
+  "combined_geomean": 1.766601,
+  "leaderboard_snapshot": {
+    "teams": 5470,
+    "entrants": 13275,
+    "submissions": 99251,
+    "baseline_sample_submission": 1.0,
+    "top_10": [
+      {
+        "rank": 1,
+        "team": "Z3C1onverG1ence",
+        "score": 37.02816
+      },
+      {
+        "rank": 2,
+        "team": "Entangled Team",
+        "score": 36.97325
+      },
+      {
+        "rank": 3,
+        "team": "VAGO Superposition",
+        "score": 36.69439
+      },
+      {
+        "rank": 4,
+        "team": "Md Boktiar Mahbub Murad",
+        "score": 36.23979
+      },
+      {
+        "rank": 5,
+        "team": "Ali Shirvani",
+        "score": 36.23539
+      },
+      {
+        "rank": 6,
+        "team": "Qitsune",
+        "score": 36.15473
+      },
+      {
+        "rank": 7,
+        "team": "Slow and Steady",
+        "score": 35.80232
+      },
+      {
+        "rank": 8,
+        "team": "YichengG & Taiseiu & Angus",
+        "score": 35.79394
+      },
+      {
+        "rank": 9,
+        "team": "yunix_kyopro",
+        "score": 35.70406
+      },
+      {
+        "rank": 10,
+        "team": "Unlimited Possibility",
+        "score": 35.45086
+      }
+    ],
+    "task_frontiers_public": {
+      "invsqrt": {
+        "score": 59181.65,
+        "Q": 36,
+        "ratio_vs_ref": 35.09
+      },
+      "dqi": {
+        "score": 304630000000.0,
+        "Q": 900,
+        "ratio_vs_ref": 80.23
+      },
+      "dfthcsos": {
+        "score": 244109795,
+        "Q": 405,
+        "ratio_vs_ref": 13.75
+      }
+    },
+    "our_position": {
+      "invsqrt_ratio": 5.5133,
+      "combined_geomean": 1.766601,
+      "gap_to_top10_combined": 20.07,
+      "gap_to_invsqrt_1": 6.36
+    }
+  },
+  "local_submission_zip": {
+    "local_path": "D:\\Datasets\\kaggle_vqcc\\ready_submission\\submission.zip",
+    "uploaded": false,
+    "size_bytes": 909298335,
+    "sha256": "e985cd616b5293713b851ab4eceecc120fce7f27e2d5835c0220ffe8fdb36e6e",
+    "members": [
+      "invsqrt.kmb",
+      "dqi.kmb",
+      "dfthcsos/submission.npz",
+      "dfthcsos/angle_k_0.kmb",
+      "dfthcsos/angle_k_1.kmb",
+      "dfthcsos/angle_k_2.kmb",
+      "dfthcsos/angle_k_3.kmb",
+      "dfthcsos/angle_k_4.kmb",
+      "dfthcsos/angle_k_5.kmb",
+      "dfthcsos/angle_k_6.kmb",
+      "dfthcsos/angle_k_7.kmb",
+      "dfthcsos/angle_k_8.kmb",
+      "dfthcsos/angle_k_9.kmb"
+    ],
+    "dfthcsos_npz_bytes": 4537436,
+    "dfthcsos_npz_within_64mib": true,
+    "dfthcsos_npz_keys": [
+      "tree_edges",
+      "angle_words",
+      "U",
+      "W",
+      "H2_I",
+      "H1_I",
+      "Hsym_lower"
+    ],
+    "zip_integrity_ok": true
+  }
+}

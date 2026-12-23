@@ -1,45 +1,54 @@
 # Muse Submission Pack — Google Quantum AI VQCC (`invsqrt` Studio)
 
 > Zero-secret verified (`HUB_SECRET_HITS=0`). YouTube title and description contain ZERO angle brackets (`YT_ANGLE_BRACKETS=0`).
+> **SUBMISSION STATUS: READY LOCALLY — DO NOT SUBMIT TO KAGGLE UNTIL 대표님 APPROVES.**
 
 ## 1. Core Submission Metadata
-1. **Competition:** Google Quantum AI — Verifiable Quantum Circuit Compilation (Kaggle · `$150,000` total pool · Benchmark I: `invsqrt`)
+1. **Competition:** Google Quantum AI — Verifiable Quantum Circuit Compilation (Kaggle · `$150,000` total pool · Single Task Prizes `$10,000 x 3`)
 2. **Official Competition URL:** https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation
-3. **GitHub Repository (Apache-2.0):** https://github.com/dividendforensics/vqcc-invsqrt-studio
-4. **Live Interactive Studio:** https://dividendforensics.github.io/vqcc-invsqrt-studio/
-5. **Ready-to-Drop Binary Circuit Artifact:** `artifacts/circuits/03_opt_v2_frontier_progressive.kmb` (rename to `invsqrt.kmb` inside Kaggle `submission.zip`)
-6. **Measured Results (Official `kickmix==1.0.0`):**
-   - Baseline (`01_baseline_linear_schoolbook`): `122Q`, `26,446 Toffoli-like`, Raw Cost `3,226,442`, Gridsynth Cost `3,318,674`
-   - Frontier (`03_opt_v2_frontier_progressive`): `156Q`, `2,159 Toffoli-like`, Raw Cost `336,843`, Gridsynth Cost `451,503`
-   - Compression: **`9.58x` RAW**, **`7.35x` Gridsynth (84T/arb)**, **`12.25x` Toffoli reduction**
-   - Exhaustive Domain Audit: **`0 / 3,133,452` failures** (`max_err_ratio = 0.96085` at `x = 2,098,047`)
-   - Live `kickmix.Simulator` Shots: **`156,648` unique shots passed** (`0` x-mismatches, `0` dirty ancillas)
-   - Differential Oracle: **`EXACT_MATCH (KICKMIX === DECIMAL50)`**, adversarial `+40 ULP` tamper rejected (`TAMPER_RATIO = 2.3818`)
-   - Z3 SMT Proofs: **`6/6 PROVED (UNSAT)`**
+3. **Official Deadlines (Verified UTC / KST):**
+   - Entry / Team Merger: `2027-01-13 23:59 UTC` (`2027-01-14 08:59 KST`)
+   - Final Submission / Longest Leader: `2027-01-20 23:59 UTC` (`2027-01-21 08:59 KST`)
+4. **GitHub Repository (Apache-2.0):** https://github.com/dividendforensics/vqcc-invsqrt-studio
+5. **Live Interactive Studio:** https://dividendforensics.github.io/vqcc-invsqrt-studio/
+6. **Local-Only Submission Bundle (DO NOT UPLOAD TO GIT/DRIVE; DO NOT SUBMIT YET):**
+   - Path: `D:\Datasets\kaggle_vqcc\ready_submission\submission.zip`
+   - Contents: `invsqrt.kmb` (our verified `03_opt_v2_frontier_progressive.kmb`), `dqi.kmb` (official reference), `dfthcsos/` (official reference `submission.npz` + `angle_k_0.kmb`..`angle_k_9.kmb`).
 
-## 2. Unconfirmed Official Items (Do NOT Guess)
-- Exact UTC deadline timestamps on Kaggle `/overview/timeline` (not shown on `/rules`; search summary references Entry `2027-01-13`, Final `2027-01-20 23:59 UTC`)
-- Exact bank/payout transfer rail (`W-8BEN` tax form & 30-day payout window confirmed on `/rules`)
-- Official `verifiers/` & `sample_submission/` files behind Kaggle Rules Acceptance (`/data`)
-- Current top-10 leaderboard scores (`5,469 Teams` shown on search card)
+## 2. Exact Official Verifier Results & Leaderboard Position
+- **Official `verify_submission_invsqrt.py` (ALL `3,133,452` unique `x`, `batch_size=256`):**
+  - Official Reference (`sample_submission/invsqrt.kmb`): **PASS**, `Q=260`, `Toff=7,735.0`, `t=1.0`, `rot=37 @ 27.28 T/gate`, `Teq=7,987.59`, `worst=0.476912`, score **`2,076,774.23`**
+  - Our V2 Champion (`03_opt_v2_frontier_progressive.kmb`): **PASS** (`0` failures), `Q=156`, `Toff=2,159.0`, `t=1.0`, `rot=35 @ 29.19 T/gate`, `Teq=2,414.62`, `worst=0.960848` (`x=2,098,047`), score **`376,681.34`**
+  - **Official Ratio vs Organizer Reference:** **`5.5133x`**
+  - *Self vs Official Note:* Self raw (`336,843`) omitted arbitrary `Z_POW` synthesis; self Gridsynth (`451,503`) charged `84 T/rot`; official verifier uses mixed fallback synthesis `arXiv:2203.10064` (`0.56*log2(1/eps)+5.3` = `29.19 T/rot`, adding `255.37 Teq`).
+- **Official `dfthcsos/verify.py` Baseline (`sample_submission/dfthcsos/`):** **PASS**, `Q=730`, `T=93,237.0` (`angles_toffoli=79,480.0` = `85.2%`), score `3,355,599,588.32` (used as reference `1.00x` in bundle).
+- **Official `dqi` Reference (`sample_submission/dqi.kmb`):** `Q=1,893`, `Toff=5,725,461`, `886.1 MB`, est score `2.4441e13` (used as reference `1.00x` in bundle).
+- **Combined 3-Task Geometric Mean:** `(5.513345 * 1.0 * 1.0)^(1/3)` = **`1.7666`** (baseline `1.0000`)
+- **Leaderboard Snapshot (`5,470` teams):**
+  - Top 10 combined: `#1 Z3C1onverG1ence = 37.02816` .. `#10 Unlimited Possibility = 35.45086`
+  - Public task #1s: `invsqrt 35.09x (36Q, 59,181.65)` · `dqi 80.23x (900Q, 3.0463e11)` · `dfthcsos 13.75x (405Q, 244,109,795)`
+  - Current gap: `invsqrt` is `6.36x` behind task #1 (`35.09 / 5.5133`); combined is `20.07x` behind `#10`.
 
-## 3. Parallel Status — BNB Chain Privacy Hackathon
-- **`CloakIntent BNB v2.0` stays 제출 보류 (HOLD).** Official HackQuest event page (`https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon`) does NOT explicitly state whether one solo account may submit 2 separate projects (`ShieldVault BNB` in AnomaPay + `CloakIntent BNB` in NEAR Intents). Confirm inside the authenticated submission form or organizer channel before submitting.
+## 3. Low-Qubit & Pruning R&D Summary (Apache-2.0)
+- `src/invsqrt_v3.py`: Verified 1-ancilla CDKM/Cuccaro adders (24/24 tests PASS) and 4x4 grouped CLZ (`34Q` vs `42Q`). Best Horner-Direct-Cuccaro (`114Q`, `2,979 Toff`, est `368,762`) slightly trails V2 (`153Q`, `2,128 Toff`, est `364,714`); Phase-Split variants (`78Q`, `90-111 rot`, `440k-839k`) confirm splitting QROM/PK across 3 stages cannot beat single shared QROM + single PK.
+- `dfthcsos` baseline pruning audit: Gram-SVD `C=30` yields `err2=0.01963` (`3,363.4M`, `0.998x`, worse due to L1 `Lambda` rise `308.4 → 344.3`); `C=25` (`0.02298`), `R=60` (`0.09286`), and `brot=11` (`0.07691`/`0.02972`) all fail `0.020`. Beating `2x` requires full non-convex retraining from scratch around `(20, 20, 15)`.
 
-## 4. YouTube Title (No Angle Brackets)
-VQCC invsqrt Studio: 9.58x Quantum Circuit Compression on Official kickmix 1.0.0
+## 4. Parallel Status — BNB Chain Privacy Hackathon
+- **`CloakIntent BNB v2.0` stays 제출 보류 (HOLD).** Official HackQuest event page (`https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon`) does NOT explicitly state whether one solo account may submit 2 separate projects (`ShieldVault BNB` in AnomaPay + `CloakIntent BNB` in NEAR Intents). Confirm before submitting.
 
-## 5. YouTube Description (No Angle Brackets)
+## 5. YouTube Title (No Angle Brackets)
+VQCC invsqrt Studio: 5.51x Official Verifier Pass on Google Quantum AI kickmix 1.0.0
+
+## 6. YouTube Description (No Angle Brackets)
 VQCC invsqrt Studio compiles and verifies fault-tolerant 22-qubit inverse square root quantum circuits on Google Quantum AI's official kickmix 1.0.0 library for the Verifiable Quantum Circuit Compilation Kaggle challenge.
 
-Key Verified Results (Apache-2.0):
-- Baseline linear QROM (4,096 segments): 122 qubits, 26,446 Toffoli-like gates, raw cost 3,226,442
-- Opt v1 Horner quadratic + shared QROM + Gidney del_lookup: 122 qubits, 3,649 Toffoli-like gates, raw cost 445,208 (7.25x)
-- Opt v2 Frontier progressive-width unsigned accumulator: 156 qubits, 2,159 Toffoli-like gates, raw cost 336,843 (9.58x raw, 7.35x Gridsynth, 12.25x Toffoli cut)
-- Exhaustive domain audit across all 3,133,452 valid inputs: 0 failures, max error ratio 0.96085 at x = 2,098,047
-- Real kickmix.Simulator verification: 156,648 unique shots passed with 0 input mismatches and 0 dirty ancillas
-- Independent 50-digit Decimal differential oracle: EXACT_MATCH and +40 ULP tamper injection rejected (ratio 2.3818)
-- Z3 SMT formal verification: 6 of 6 theorems proved UNSAT
+Official Verifier Results (Apache-2.0, all 3,133,452 unique inputs, batch_size 256):
+- Official reference invsqrt.kmb: PASS, 260 qubits, 7,735 Toffolis, 37 rotations (27.28 T/gate), Teq 7,987.59, score 2,076,774.23
+- Our V2 Frontier (03_opt_v2_frontier_progressive.kmb): PASS, 156 qubits, 2,159 Toffolis, 35 rotations (29.19 T/gate), Teq 2,414.62, score 376,681.34 (5.5133x official compression, 0 failures, worst ratio 0.960848 at x = 2,098,047)
+- Self-benchmark comparison: 9.58x raw (without Z_POW synthesis), 7.35x conservative Gridsynth (84 T/gate), 5.5133x official mixed-fallback synthesis (arXiv:2203.10064)
+- Independent 50-digit Decimal differential oracle: EXACT_MATCH, +40 ULP tamper rejected (ratio 2.3818)
+- Z3 SMT formal proofs: 6 of 6 theorems proved UNSAT
+- Additional Apache-2.0 R&D in src/invsqrt_v3.py: 1-ancilla Cuccaro adders (24/24 verified) and 34-qubit grouped CLZ
 
 Live Interactive Studio: https://dividendforensics.github.io/vqcc-invsqrt-studio/
 GitHub Repository (Apache-2.0): https://github.com/dividendforensics/vqcc-invsqrt-studio
@@ -47,13 +56,13 @@ Kaggle Challenge: https://www.kaggle.com/competitions/google-verifiable-quantum-
 
 #QuantumComputing #GoogleQuantumAI #kickmix #Kaggle #Z3 #Apache2
 
-## 6. X (Twitter) Launch Post Draft
+## 7. X (Twitter) Launch Post Draft
 Built VQCC invsqrt Studio (Apache-2.0) on Google Quantum AI's official kickmix 1.0.0!
 
-Compressed the 22-qubit invsqrt oracle:
-- 26,446 → 2,159 Toffolis (12.25x cut)
-- 3,226,442 → 336,843 Q×Teq cost (9.58x raw / 7.35x Gridsynth)
-- 0 / 3,133,452 exhaustive failures
+Passed the official VQCC verifier on all 3,133,452 inputs (0 failures):
+- 260 → 156 qubits
+- 7,735 → 2,159 Toffolis
+- Official score: 2,076,774.23 → 376,681.34 (5.51x)
 - 50-digit Decimal oracle + Z3 6/6 UNSAT
 
 Live: https://dividendforensics.github.io/vqcc-invsqrt-studio/

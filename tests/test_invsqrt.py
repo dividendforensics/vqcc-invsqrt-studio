@@ -92,3 +92,82 @@ def test_compile_and_simulate_multiple_horner_configs(a_sub: int, fb: int, w1: i
     assert res["passed"] is True
     assert res["dirty_ancillas"] == 0
     assert res["x_mismatches"] == 0
+
+
+def test_v3_cuccaro_adders_and_lowq_clz():
+    import invsqrt_v3 as v3
+
+    rng = np.random.default_rng(2026)
+    for m, n in [(1, 6), (4, 4), (4, 9), (8, 16)]:
+        for op_name in ("add", "sub", "cadd", "csub"):
+            cb = km.CircuitBuilder()
+            a = cb.alloc_qubits(m)
+            b = cb.alloc_qubits(n)
+            ctrl = cb.alloc_qubits(1)[0] if op_name.startswith("c") else None
+            dirty = cb.alloc_qubits(8)
+            if op_name == "add":
+                v3.cuccaro_iadd(cb, a, b, dirty)
+            elif op_name == "sub":
+                v3.cuccaro_isub(cb, a, b, dirty)
+            elif op_name == "cadd":
+                v3.cuccaro_ctrl_iadd(cb, a, b, ctrl, dirty)
+            else:
+                v3.cuccaro_ctrl_isub(cb, a, b, ctrl, dirty)
+            circ = cb.finish_circuit()
+            bs = 256
+            sim = km.Simulator(batch_size=bs, seed=7)
+            sim.use_same_registers_as(circ)
+            av = rng.integers(0, 1 << m, size=bs, dtype=np.int64)
+            bv = rng.integers(0, 1 << n, size=bs, dtype=np.int64)
+            cv = rng.integers(0, 2, size=bs, dtype=np.int64) if ctrl is not None else np.ones(bs, dtype=np.int64)
+            dv = rng.integers(0, 1 << 8, size=bs, dtype=np.int64)
+            av[:4] = [0, (1 << m) - 1, (1 << m) - 1, 1]
+            bv[:4] = [0, (1 << n) - 1, (1 << n) - (1 << m), (1 << n) - 1]
+            sim.write_across_shots(km.array(a), ((av[None, :] >> np.arange(m)[:, None]) & 1).astype(bool))
+            sim.write_across_shots(km.array(b), ((bv[None, :] >> np.arange(n)[:, None]) & 1).astype(bool))
+            sim.write_across_shots(km.array(dirty), ((dv[None, :] >> np.arange(8)[:, None]) & 1).astype(bool))
+            if ctrl is not None:
+                sim.write_across_shots(km.array([ctrl]), cv[None, :].astype(bool))
+            sim.do(circ)
+            a_out = (1 << np.arange(m)) @ sim.read_across_shots(km.array(a)).astype(np.int64)
+            b_out = (1 << np.arange(n)) @ sim.read_across_shots(km.array(b)).astype(np.int64)
+            d_out = (1 << np.arange(8)) @ sim.read_across_shots(km.array(dirty)).astype(np.int64)
+            exp_b = (bv + cv * av) & ((1 << n) - 1) if op_name.endswith("add") else (bv - cv * av) & ((1 << n) - 1)
+            anc_q = [km.q(i) for i in range(m + n + (1 if ctrl is not None else 0) + 8, circ.num_qubits)]
+            assert np.array_equal(a_out, av)
+            assert np.array_equal(b_out, exp_b)
+            assert np.array_equal(d_out, dv)
+            if anc_q:
+                assert not np.any(sim.read_across_shots(km.array(anc_q)))
+            assert not np.any(sim.read_phase_flipped_across_shots())
+
+    cb = km.CircuitBuilder()
+    xr = cb.create_quantum_register(22, "x")
+    sb = v3._normalize_in_place_lowq(cb, xr)
+    v3._unnormalize_in_place_lowq(cb, xr, sb)
+    c_clz = cb.finish_circuit()
+    assert c_clz.num_qubits == 34
+    sim = km.Simulator(batch_size=256, seed=9)
+    sim.use_same_registers_as(c_clz)
+    xv = np.concatenate([
+        np.array([1, 2, 3, 4, 15, 16, 255, 256, 65535, 65536, 1048575, 1048576, v3.X_MAX], dtype=np.int64),
+        rng.integers(1, v3.X_MAX + 1, size=256 - 13, dtype=np.int64),
+    ])
+    sim.write_across_shots("x", ((xv[None, :] >> np.arange(22)[:, None]) & 1).astype(bool))
+    sim.do(c_clz)
+    x_out = (1 << np.arange(22)) @ sim.read_across_shots("x").astype(np.int64)
+    assert np.array_equal(x_out, xv)
+    assert not np.any(sim.read_across_shots(km.array([km.q(i) for i in range(22, c_clz.num_qubits)])))
+    assert not np.any(sim.read_phase_flipped_across_shots())
+
+
+def test_official_verifier_report_valid():
+    path = ROOT / "artifacts" / "official_verifier_report.json"
+    assert path.exists(), "Run benchmarks/run_official_suite.py first"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["submission_not_uploaded"] is True
+    assert data["invsqrt"]["ours_v2"]["status"] == "PASS"
+    assert data["invsqrt"]["ours_v2"]["failures"] == 0
+    assert data["invsqrt"]["ours_v2"]["compression_vs_official"] > 5.5
+    assert data["invsqrt"]["circuit_validation"]["passed"] is True
+    assert data["combined_geomean"] > 1.75
