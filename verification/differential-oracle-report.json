@@ -1,0 +1,28 @@
+{
+  "oracle_status": "EXACT_MATCH (KICKMIX === DECIMAL50)",
+  "decimal_precision_digits": 50,
+  "circuit_file": "artifacts/circuits/03_opt_v2_frontier_progressive.kmb",
+  "elapsed_sec": 0.17,
+  "authentic_check": {
+    "shots_checked": 2785,
+    "x_mismatches": 0,
+    "dirty_ancillas": 0,
+    "max_err_ratio": 0.9608476436061298,
+    "max_abs_err_turns_sci": "3.953912e-11",
+    "worst_x": 2098047,
+    "passed": true
+  },
+  "adversarial_tamper_control": {
+    "mutation": "c0[128] += 40 ULPs (single table entry injection near x=2^21)",
+    "tamper_detected": true,
+    "result": {
+      "shots_checked": 4,
+      "x_mismatches": 0,
+      "dirty_ancillas": 0,
+      "max_err_ratio": 2.3817609365001537,
+      "max_abs_err_turns_sci": "9.802985e-11",
+      "worst_x": 2097200,
+      "passed": false
+    }
+  }
+}

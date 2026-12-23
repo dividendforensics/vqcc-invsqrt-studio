@@ -1,0 +1,877 @@
+{
+  "benchmark": "Google Quantum AI VQCC \u2014 Benchmark I (invsqrt)",
+  "kickmix_version": "1.0.0",
+  "domain": {
+    "x_min": 1,
+    "x_max": 3133452,
+    "x_qubits": 22
+  },
+  "tolerance_spec": "abs(delta_phase_turns) <= 2^-24 / sqrt(x)",
+  "note_on_z_pow_pricing": "Reports both raw cost = qubits * (toffoli_like + t_like/4) and conservative Gridsynth-synthesized cost (arbitrary Z_POW level >= 4 priced at 3*log2(2^28) = 84 T-gates).",
+  "generated_at_iso": "2026-12-23T09:21:22Z",
+  "all_passed": true,
+  "frontier_compression_raw": 9.5785,
+  "frontier_compression_synth": 7.3503,
+  "frontier_toffoli_reduction": 12.2492,
+  "exhaustive_audit": {
+    "domain_checked": 3133452,
+    "failures": 0,
+    "max_err_ratio": 0.96085,
+    "mean_err_ratio": 0.13358,
+    "worst_x": 2098047,
+    "worst_abs_err_turns_sci": "3.953915e-11",
+    "octave_envelope": [
+      {
+        "bit_length": 1,
+        "x_lo": 1,
+        "x_hi": 1,
+        "count": 1,
+        "max_ratio": 0.0625,
+        "mean_ratio": 0.0625,
+        "worst_x": 1,
+        "failures": 0
+      },
+      {
+        "bit_length": 2,
+        "x_lo": 2,
+        "x_hi": 3,
+        "count": 2,
+        "max_ratio": 0.19287,
+        "mean_ratio": 0.10742,
+        "worst_x": 3,
+        "failures": 0
+      },
+      {
+        "bit_length": 3,
+        "x_lo": 4,
+        "x_hi": 7,
+        "count": 4,
+        "max_ratio": 0.13101,
+        "mean_ratio": 0.09542,
+        "worst_x": 5,
+        "failures": 0
+      },
+      {
+        "bit_length": 4,
+        "x_lo": 8,
+        "x_hi": 15,
+        "count": 8,
+        "max_ratio": 0.31427,
+        "mean_ratio": 0.17098,
+        "worst_x": 14,
+        "failures": 0
+      },
+      {
+        "bit_length": 5,
+        "x_lo": 16,
+        "x_hi": 31,
+        "count": 16,
+        "max_ratio": 0.14063,
+        "mean_ratio": 0.09892,
+        "worst_x": 25,
+        "failures": 0
+      },
+      {
+        "bit_length": 6,
+        "x_lo": 32,
+        "x_hi": 63,
+        "count": 32,
+        "max_ratio": 0.32388,
+        "mean_ratio": 0.16617,
+        "worst_x": 58,
+        "failures": 0
+      },
+      {
+        "bit_length": 7,
+        "x_lo": 64,
+        "x_hi": 127,
+        "count": 64,
+        "max_ratio": 0.22828,
+        "mean_ratio": 0.10242,
+        "worst_x": 123,
+        "failures": 0
+      },
+      {
+        "bit_length": 8,
+        "x_lo": 128,
+        "x_hi": 255,
+        "count": 128,
+        "max_ratio": 0.32388,
+        "mean_ratio": 0.17201,
+        "worst_x": 232,
+        "failures": 0
+      },
+      {
+        "bit_length": 9,
+        "x_lo": 256,
+        "x_hi": 511,
+        "count": 256,
+        "max_ratio": 0.22828,
+        "mean_ratio": 0.08592,
+        "worst_x": 492,
+        "failures": 0
+      },
+      {
+        "bit_length": 10,
+        "x_lo": 512,
+        "x_hi": 1023,
+        "count": 512,
+        "max_ratio": 0.32388,
+        "mean_ratio": 0.13259,
+        "worst_x": 928,
+        "failures": 0
+      },
+      {
+        "bit_length": 11,
+        "x_lo": 1024,
+        "x_hi": 2047,
+        "count": 1024,
+        "max_ratio": 0.22828,
+        "mean_ratio": 0.06833,
+        "worst_x": 1968,
+        "failures": 0
+      },
+      {
+        "bit_length": 12,
+        "x_lo": 2048,
+        "x_hi": 4095,
+        "count": 2048,
+        "max_ratio": 0.32388,
+        "mean_ratio": 0.10767,
+        "worst_x": 3712,
+        "failures": 0
+      },
+      {
+        "bit_length": 13,
+        "x_lo": 4096,
+        "x_hi": 8191,
+        "count": 4096,
+        "max_ratio": 0.22828,
+        "mean_ratio": 0.0593,
+        "worst_x": 7872,
+        "failures": 0
+      },
+      {
+        "bit_length": 14,
+        "x_lo": 8192,
+        "x_hi": 16383,
+        "count": 8192,
+        "max_ratio": 0.32388,
+        "mean_ratio": 0.09131,
+        "worst_x": 14848,
+        "failures": 0
+      },
+      {
+        "bit_length": 15,
+        "x_lo": 16384,
+        "x_hi": 32767,
+        "count": 16384,
+        "max_ratio": 0.25146,
+        "mean_ratio": 0.0553,
+        "worst_x": 16670,
+        "failures": 0
+      },
+      {
+        "bit_length": 16,
+        "x_lo": 32768,
+        "x_hi": 65535,
+        "count": 32768,
+        "max_ratio": 0.33308,
+        "mean_ratio": 0.08074,
+        "worst_x": 59393,
+        "failures": 0
+      },
+      {
+        "bit_length": 17,
+        "x_lo": 65536,
+        "x_hi": 131071,
+        "count": 65536,
+        "max_ratio": 0.55082,
+        "mean_ratio": 0.08501,
+        "worst_x": 67103,
+        "failures": 0
+      },
+      {
+        "bit_length": 18,
+        "x_lo": 131072,
+        "x_hi": 262143,
+        "count": 131072,
+        "max_ratio": 0.7704,
+        "mean_ratio": 0.11533,
+        "worst_x": 136319,
+        "failures": 0
+      },
+      {
+        "bit_length": 19,
+        "x_lo": 262144,
+        "x_hi": 524287,
+        "count": 262144,
+        "max_ratio": 0.83539,
+        "mean_ratio": 0.11058,
+        "worst_x": 268415,
+        "failures": 0
+      },
+      {
+        "bit_length": 20,
+        "x_lo": 524288,
+        "x_hi": 1048575,
+        "count": 524288,
+        "max_ratio": 0.90093,
+        "mean_ratio": 0.12599,
+        "worst_x": 524511,
+        "failures": 0
+      },
+      {
+        "bit_length": 21,
+        "x_lo": 1048576,
+        "x_hi": 2097151,
+        "count": 1048576,
+        "max_ratio": 0.93791,
+        "mean_ratio": 0.12001,
+        "worst_x": 1073663,
+        "failures": 0
+      },
+      {
+        "bit_length": 22,
+        "x_lo": 2097152,
+        "x_hi": 3133452,
+        "count": 1036301,
+        "max_ratio": 0.96085,
+        "mean_ratio": 0.166,
+        "worst_x": 2098047,
+        "failures": 0
+      }
+    ]
+  },
+  "pareto_ablation": [
+    {
+      "config": "a7_f27_g1_e1_w14_8",
+      "frac_bits": 27,
+      "y_guard": 1,
+      "c1_extra": 1,
+      "w_s2": 8,
+      "max_err_ratio": 1.11088,
+      "failures": 66,
+      "worst_x": 2229758,
+      "selected": false
+    },
+    {
+      "config": "a7_f27_g2_e1_w14_8",
+      "frac_bits": 27,
+      "y_guard": 2,
+      "c1_extra": 1,
+      "w_s2": 8,
+      "max_err_ratio": 1.02928,
+      "failures": 2,
+      "worst_x": 2098046,
+      "selected": false
+    },
+    {
+      "config": "a8_f28_g0_e0_w13_6",
+      "frac_bits": 28,
+      "y_guard": 0,
+      "c1_extra": 0,
+      "w_s2": 6,
+      "max_err_ratio": 1.12677,
+      "failures": 47,
+      "worst_x": 2097663,
+      "selected": false
+    },
+    {
+      "config": "a7_f28_g0_e0_w14_8",
+      "frac_bits": 28,
+      "y_guard": 0,
+      "c1_extra": 0,
+      "w_s2": 8,
+      "max_err_ratio": 1.18514,
+      "failures": 215,
+      "worst_x": 2197375,
+      "selected": false
+    },
+    {
+      "config": "a7_f28_g0_e1_w14_8",
+      "frac_bits": 28,
+      "y_guard": 0,
+      "c1_extra": 1,
+      "w_s2": 8,
+      "max_err_ratio": 1.13626,
+      "failures": 54,
+      "worst_x": 2229759,
+      "selected": false
+    },
+    {
+      "config": "a7_f28_g1_e0_w14_8",
+      "frac_bits": 28,
+      "y_guard": 1,
+      "c1_extra": 0,
+      "w_s2": 8,
+      "max_err_ratio": 1.00104,
+      "failures": 1,
+      "worst_x": 2114047,
+      "selected": false
+    },
+    {
+      "config": "a7_f28_g1_e1_w14_7",
+      "frac_bits": 28,
+      "y_guard": 1,
+      "c1_extra": 1,
+      "w_s2": 7,
+      "max_err_ratio": 1.94288,
+      "failures": 87083,
+      "worst_x": 2097535,
+      "selected": false
+    },
+    {
+      "config": "a7_f28_g1_e1_w14_8",
+      "frac_bits": 28,
+      "y_guard": 1,
+      "c1_extra": 1,
+      "w_s2": 8,
+      "max_err_ratio": 0.96085,
+      "failures": 0,
+      "worst_x": 2098047,
+      "selected": true
+    }
+  ],
+  "stage_breakdown": [
+    {
+      "id": "clz",
+      "label": "CLZ Normalize (22Q)",
+      "peak_qubits": 71,
+      "alloc_qubits": 56,
+      "delta_toffoli": 105,
+      "cum_toffoli": 105,
+      "z_pow_gt3": 0,
+      "note": "5-stage in-place CSWAP normalizer maps x into [2^21, 2^22-1]"
+    },
+    {
+      "id": "qrom",
+      "label": "Shared QROM (256 segs)",
+      "peak_qubits": 101,
+      "alloc_qubits": 93,
+      "delta_toffoli": 254,
+      "cum_toffoli": 359,
+      "z_pow_gt3": 0,
+      "note": "Single unary pass loads c0(29b), c1(22b), c2(15b) simultaneously"
+    },
+    {
+      "id": "inner",
+      "label": "Inner Horner (14b acc)",
+      "peak_qubits": 129,
+      "alloc_qubits": 107,
+      "delta_toffoli": 234,
+      "cum_toffoli": 593,
+      "z_pow_gt3": 0,
+      "note": "t1 = c1 - c2*s2 via progressive accumulator + init_and"
+    },
+    {
+      "id": "outer",
+      "label": "Outer Horner (20b acc)",
+      "peak_qubits": 156,
+      "alloc_qubits": 127,
+      "delta_toffoli": 479,
+      "cum_toffoli": 1072,
+      "z_pow_gt3": 0,
+      "note": "y = c0 - t1*s1 via progressive accumulator + init_and"
+    },
+    {
+      "id": "phase",
+      "label": "Octave CSWAP + Z_POW",
+      "peak_qubits": 156,
+      "alloc_qubits": 127,
+      "delta_toffoli": 258,
+      "cum_toffoli": 1330,
+      "z_pow_gt3": 35,
+      "note": "Shifts y by s_hi into 38b phase reg and kicks Z_POW rotations"
+    },
+    {
+      "id": "uncompute",
+      "label": "Gidney Uncompute",
+      "peak_qubits": 156,
+      "alloc_qubits": 22,
+      "delta_toffoli": 829,
+      "cum_toffoli": 2159,
+      "z_pow_gt3": 35,
+      "note": "del_and + del_lookup + inverse CLZ restores all ancillas to |0>"
+    }
+  ],
+  "entries": [
+    {
+      "id": "01_baseline_linear_schoolbook",
+      "label": "Baseline Linear QROM (4,096 segs, unoptimized CCX/unary uncompute)",
+      "kmb_file": "artifacts/circuits/01_baseline_linear_schoolbook.kmb",
+      "kmx_file": "artifacts/circuits/01_baseline_linear_schoolbook.kmx",
+      "kmb_bytes": 5806674,
+      "kmx_bytes": 6944559,
+      "build_sec": 1.8967,
+      "sim_sec": 1.3319,
+      "shots_per_sec": 6156.6,
+      "compression_raw": 1.0,
+      "compression_synth": 1.0,
+      "toffoli_reduction": 1.0,
+      "cost": {
+        "qubits": 122,
+        "num_instructions": 528531,
+        "toffoli_like": 26446,
+        "t_like": 1,
+        "z_pow_total": 38,
+        "z_pow_gt3": 36,
+        "num_non_clifford": 26483,
+        "toffoli_equiv_raw": 26446.25,
+        "cost_raw": 3226442.5,
+        "t_per_arb_synth": 84.0,
+        "toffoli_equiv_synth": 27202.25,
+        "cost_synth": 3318674.5,
+        "z_pow_hierarchy": {
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "15": 1,
+          "16": 1,
+          "17": 1,
+          "18": 1,
+          "19": 1,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "23": 1,
+          "24": 1,
+          "25": 1,
+          "26": 1,
+          "27": 1,
+          "28": 1,
+          "29": 1,
+          "30": 1,
+          "31": 1,
+          "32": 1,
+          "33": 1,
+          "34": 1,
+          "35": 1,
+          "36": 1,
+          "37": 1,
+          "38": 1,
+          "39": 1
+        },
+        "reaction_depth": 727
+      },
+      "verification": {
+        "shots_verified": 8200,
+        "x_mismatches": 0,
+        "dirty_ancillas": 0,
+        "max_err_ratio": 0.42420546224257066,
+        "max_abs_err_turns": 1.738997834621614e-11,
+        "worst_x": 2114047,
+        "passed": true
+      },
+      "info": {
+        "config": {
+          "name": "baseline_d1_a11_f29",
+          "degree": 1,
+          "a_sub": 11,
+          "frac_bits": 29,
+          "centered": false,
+          "use_gidney_uncompute": false,
+          "use_symmetric_square": false,
+          "truncate_mul": false,
+          "shared_lookup": false,
+          "dx_bits_d1": 0,
+          "dx_bits_d2": 0,
+          "dx_bits_d3": 0,
+          "c1_bits": 0,
+          "c2_bits": 0,
+          "c3_bits": 0,
+          "guard_lsb": 0
+        },
+        "meta": {
+          "rem": 10,
+          "dx_w1": 10,
+          "dx_w2": 8,
+          "dx_w3": 1,
+          "c1_shift": 12,
+          "c2_shift": 18,
+          "c3_shift": 5,
+          "y_bits": 30
+        },
+        "num_segments": 4096,
+        "coeff_bit_widths": {
+          "c0": 29,
+          "c1": 19
+        }
+      }
+    },
+    {
+      "id": "02_opt_v1_horner_gidney",
+      "label": "Opt v1: Horner Quadratic + Shared QROM + Gidney del_lookup (256 segs)",
+      "kmb_file": "artifacts/circuits/02_opt_v1_horner_gidney.kmb",
+      "kmx_file": "artifacts/circuits/02_opt_v1_horner_gidney.kmx",
+      "kmb_bytes": 282558,
+      "kmx_bytes": 447762,
+      "build_sec": 0.2263,
+      "sim_sec": 0.4918,
+      "shots_per_sec": 16672.0,
+      "compression_raw": 7.247,
+      "compression_synth": 6.2045,
+      "toffoli_reduction": 7.2475,
+      "cost": {
+        "qubits": 122,
+        "num_instructions": 32716,
+        "toffoli_like": 3649,
+        "t_like": 1,
+        "z_pow_total": 37,
+        "z_pow_gt3": 35,
+        "num_non_clifford": 3685,
+        "toffoli_equiv_raw": 3649.25,
+        "cost_raw": 445208.5,
+        "t_per_arb_synth": 84.0,
+        "toffoli_equiv_synth": 4384.25,
+        "cost_synth": 534878.5,
+        "z_pow_hierarchy": {
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "15": 1,
+          "16": 1,
+          "17": 1,
+          "18": 1,
+          "19": 1,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "23": 1,
+          "24": 1,
+          "25": 1,
+          "26": 1,
+          "27": 1,
+          "28": 1,
+          "29": 1,
+          "30": 1,
+          "31": 1,
+          "32": 1,
+          "33": 1,
+          "34": 1,
+          "35": 1,
+          "36": 1,
+          "37": 1,
+          "38": 1
+        },
+        "reaction_depth": 2257
+      },
+      "verification": {
+        "shots_verified": 8200,
+        "x_mismatches": 0,
+        "dirty_ancillas": 0,
+        "max_err_ratio": 0.9608483046961717,
+        "max_abs_err_turns": 3.953914973209294e-11,
+        "worst_x": 2098047,
+        "passed": true
+      },
+      "info": {
+        "config": {
+          "name": "h2_a7_f28_g1_e1_w14_8",
+          "a_sub": 7,
+          "frac_bits": 28,
+          "w_s1": 14,
+          "w_s2": 8,
+          "c1_extra": 1,
+          "c2_extra": 0,
+          "shared_lookup": true,
+          "use_gidney": true,
+          "y_guard": 1,
+          "c1_lsb_cut": 0
+        },
+        "meta": {
+          "rem": 14,
+          "w_s1": 14,
+          "w_s2": 8,
+          "yf": 29,
+          "sh1": 15,
+          "sh2": 8,
+          "w_c0": 29,
+          "w_c1": 22,
+          "w_c2": 15
+        },
+        "num_segments": 256,
+        "coeff_bit_widths": {
+          "c0": 29,
+          "c1": 22,
+          "c2": 15
+        }
+      }
+    },
+    {
+      "id": "03_opt_v2_frontier_progressive",
+      "label": "Opt v2 Frontier: Progressive-Width Accumulator + init_and/del_and Horner D2",
+      "kmb_file": "artifacts/circuits/03_opt_v2_frontier_progressive.kmb",
+      "kmx_file": "artifacts/circuits/03_opt_v2_frontier_progressive.kmx",
+      "kmb_bytes": 243610,
+      "kmx_bytes": 400069,
+      "build_sec": 0.2312,
+      "sim_sec": 10.9653,
+      "shots_per_sec": 14285.8,
+      "compression_raw": 9.5785,
+      "compression_synth": 7.3503,
+      "toffoli_reduction": 12.2492,
+      "cost": {
+        "qubits": 156,
+        "num_instructions": 28840,
+        "toffoli_like": 2159,
+        "t_like": 1,
+        "z_pow_total": 37,
+        "z_pow_gt3": 35,
+        "num_non_clifford": 2195,
+        "toffoli_equiv_raw": 2159.25,
+        "cost_raw": 336843.0,
+        "t_per_arb_synth": 84.0,
+        "toffoli_equiv_synth": 2894.25,
+        "cost_synth": 451503.0,
+        "z_pow_hierarchy": {
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "15": 1,
+          "16": 1,
+          "17": 1,
+          "18": 1,
+          "19": 1,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "23": 1,
+          "24": 1,
+          "25": 1,
+          "26": 1,
+          "27": 1,
+          "28": 1,
+          "29": 1,
+          "30": 1,
+          "31": 1,
+          "32": 1,
+          "33": 1,
+          "34": 1,
+          "35": 1,
+          "36": 1,
+          "37": 1,
+          "38": 1
+        },
+        "reaction_depth": 1145
+      },
+      "verification": {
+        "shots_verified": 156648,
+        "x_mismatches": 0,
+        "dirty_ancillas": 0,
+        "max_err_ratio": 0.9608483046961717,
+        "max_abs_err_turns": 3.953914973209294e-11,
+        "worst_x": 2098047,
+        "passed": true
+      },
+      "info": {
+        "config": {
+          "name": "p_a7_f28_g1_e1_w14_8_k1_s1",
+          "a_sub": 7,
+          "frac_bits": 28,
+          "w_s1": 14,
+          "w_s2": 8,
+          "c1_extra": 1,
+          "c2_extra": 0,
+          "y_guard": 1,
+          "shared_lookup": true,
+          "keep_acc": true,
+          "use_gidney": true
+        },
+        "meta": {
+          "rem": 14,
+          "w_s1": 14,
+          "w_s2": 8,
+          "yf": 29,
+          "sh1": 15,
+          "sh2": 8,
+          "w_c0": 29,
+          "w_c1": 22,
+          "w_c2": 15
+        },
+        "num_segments": 256,
+        "coeff_bit_widths": {
+          "c0": 29,
+          "c1": 22,
+          "c2": 15
+        },
+        "inner_acc_width": 14,
+        "outer_acc_width": 20,
+        "inner_steps": [
+          [
+            0,
+            8,
+            15,
+            0,
+            7
+          ],
+          [
+            1,
+            7,
+            15,
+            0,
+            9
+          ],
+          [
+            2,
+            6,
+            15,
+            0,
+            10
+          ],
+          [
+            3,
+            5,
+            15,
+            0,
+            11
+          ],
+          [
+            4,
+            4,
+            15,
+            0,
+            12
+          ],
+          [
+            5,
+            3,
+            15,
+            0,
+            13
+          ],
+          [
+            6,
+            2,
+            15,
+            0,
+            14
+          ]
+        ],
+        "outer_steps": [
+          [
+            0,
+            15,
+            22,
+            0,
+            7
+          ],
+          [
+            1,
+            14,
+            22,
+            0,
+            9
+          ],
+          [
+            2,
+            13,
+            22,
+            0,
+            10
+          ],
+          [
+            3,
+            12,
+            22,
+            0,
+            11
+          ],
+          [
+            4,
+            11,
+            22,
+            0,
+            12
+          ],
+          [
+            5,
+            10,
+            22,
+            0,
+            13
+          ],
+          [
+            6,
+            9,
+            22,
+            0,
+            14
+          ],
+          [
+            7,
+            8,
+            22,
+            0,
+            15
+          ],
+          [
+            8,
+            7,
+            22,
+            0,
+            16
+          ],
+          [
+            9,
+            6,
+            22,
+            0,
+            17
+          ],
+          [
+            10,
+            5,
+            22,
+            0,
+            18
+          ],
+          [
+            11,
+            4,
+            22,
+            0,
+            19
+          ],
+          [
+            12,
+            3,
+            22,
+            0,
+            20
+          ]
+        ]
+      }
+    }
+  ]
+}

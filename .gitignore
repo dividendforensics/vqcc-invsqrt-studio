@@ -1,0 +1,9 @@
+node_modules/
+web/node_modules/
+web/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+*.log
